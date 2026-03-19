@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZLOO PHISHING PANEL • CYBERPUNK EDITION</title>
+    <style>
+        /* IMPORT FONTS */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+        
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+            position: relative;
+        }
+        
+        /* CUSTOM SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff0066, #ff6600);
+            border-radius: 10px;
+        }
+        
+        /* 3D BACKGROUND EFFECT */
+        .background-3d {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 102, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 102, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+        
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .shape {
+            position: absolute;
+            background: linear-gradient(135deg, #ff0066, #ff6600);
+            filter: blur(60px);
+            opacity: 0.15;
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape1 {
+            width: 400px;
+            height: 400px;
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+        
+        .shape2 {
+            width: 500px;
+            height: 500px;
+            bottom: -250px;
+            left: -250px;
+            background: linear-gradient(135deg, #00ccff, #0066ff);
+            animation-delay: -5s;
+            opacity: 0.1;
+        }
+        
+        .shape3 {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #ff00cc, #3333ff);
+            animation-delay: -10s;
+            opacity: 0.1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(50px, 50px) rotate(120deg); }
+            66% { transform: translate(-50px, 50px) rotate(240deg); }
+        }
+        
+        /* PARTICLE CANVAS */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* HEADER SECTION - CYBERPUNK STYLE */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .glitch-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 80px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 
+                0 0 10px #ff0066,
+                0 0 20px #ff0066,
+                0 0 40px #ff0066,
+                0 0 80px #ff0066;
+            animation: glitch 3s infinite;
+            letter-spacing: 10px;
+            position: relative;
+        }
+        
+        .main-title::before,
+        .main-title::after {
+            content: '⛧ PHISHING PRO ⸸';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        
+        .main-title::before {
+            color: #00ffff;
+            z-index: -1;
+            animation: glitch-offset 0.3s infinite linear alternate;
+        }
+        
+        .main-title::after {
+            color: #ff00ff;
+            z-index: -2;
+            animation: glitch-offset2 0.2s infinite linear alternate;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes glitch-offset {
+            0% { transform: translate(0); opacity: 1; }
+            20% { transform: translate(3px, -3px); opacity: 0.8; }
+            40% { transform: translate(-3px, 3px); opacity: 0.6; }
+            60% { transform: translate(3px, 3px); opacity: 0.4; }
+            80% { transform: translate(-3px, -3px); opacity: 0.2; }
+            100% { transform: translate(0); opacity: 0; }
+        }
+        
+        @keyframes glitch-offset2 {
+            0% { transform: translate(0); opacity: 1; }
+            20% { transform: translate(-3px, 3px); opacity: 0.8; }
+            40% { transform: translate(3px, -3px); opacity: 0.6; }
+            60% { transform: translate(-3px, -3px); opacity: 0.4; }
+            80% { transform: translate(3px, 3px); opacity: 0.2; }
+            100% { transform: translate(0); opacity: 0; }
+        }
+        
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            letter-spacing: 5px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 20px;
+            position: relative;
+            display: inline-block;
+            padding: 10px 30px;
+            background: rgba(255,0,102,0.1);
+            border: 1px solid rgba(255,0,102,0.3);
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            text-transform: uppercase;
+        }
+        
+        .subtitle::before,
+        .subtitle::after {
+            content: '✦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff0066;
+            font-size: 20px;
+        }
+        
+        .subtitle::before {
+            left: 10px;
+        }
+        
+        .subtitle::after {
+            right: 10px;
+        }
+        
+        .creator-tag {
+            margin-top: 15px;
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            letter-spacing: 2px;
+        }
+        
+        .creator-tag span {
+            color: #ff0066;
+            font-weight: 700;
+            text-shadow: 0 0 10px #ff0066;
+        }
+        
+        /* CYBERPUNK GRID FOR PLATFORMS */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+            perspective: 1000px;
+        }
+        
+        .platform-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 35px 25px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.5),
+                0 0 0 1px rgba(255,0,102,0.2);
+            transform-style: preserve-3d;
+            animation: card-float 6s infinite ease-in-out;
+        }
+        
+        .platform-card:nth-child(1) { animation-delay: 0s; }
+        .platform-card:nth-child(2) { animation-delay: 2s; }
+        .platform-card:nth-child(3) { animation-delay: 4s; }
+        
+        @keyframes card-float {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-15px) rotateX(2deg); }
+        }
+        
+        .platform-card:hover {
+            transform: translateY(-20px) scale(1.02) rotateX(5deg);
+            box-shadow: 
+                0 40px 80px rgba(0,0,0,0.8),
+                0 0 0 2px #ff0066,
+                0 0 30px #ff0066;
+        }
+        
+        /* NEON BORDER EFFECT */
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                #ff0066, #ff6600, #00ff99, #00ccff, #ff0066);
+            background-size: 400%;
+            border-radius: 30px;
+            opacity: 0;
+            transition: opacity 0.5s;
+            z-index: -1;
+            animation: border-rotate 20s linear infinite;
+        }
+        
+        .platform-card:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes border-rotate {
+            0% { background-position: 0 0; }
+            50% { background-position: 400% 0; }
+            100% { background-position: 0 0; }
+        }
+        
+        /* CARD HEADER */
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .icon-3d {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-right: 20px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: icon-spin 10s infinite linear;
+        }
+        
+        @keyframes icon-spin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+        
+        .tiktok-icon {
+            background: linear-gradient(135deg, #000, #1a1a1a);
+            color: #fe2c55;
+            box-shadow: 
+                0 10px 20px rgba(254,44,85,0.3),
+                0 0 0 2px #fe2c55 inset,
+                0 0 20px #fe2c55;
+        }
+        
+        .instagram-icon {
+            background: linear-gradient(45deg, #f09433, #d62976, #962fbf, #4f5bd5);
+            color: white;
+            box-shadow: 
+                0 10px 20px rgba(225,48,108,0.3),
+                0 0 0 2px #fff inset,
+                0 0 20px #d62976;
+        }
+        
+        .facebook-icon {
+            background: linear-gradient(135deg, #1877f2, #0a5fd7);
+            color: white;
+            box-shadow: 
+                0 10px 20px rgba(24,119,242,0.3),
+                0 0 0 2px #fff inset,
+                0 0 20px #1877f2;
+        }
+        
+        .card-title {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #fff, #ff0066);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        
+        .card-subtitle {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* LINK CONTAINER */
+        .link-container {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,0,102,0.3);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .link-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,0,102,0.2), transparent);
+            animation: scan 3s infinite;
+        }
+        
+        @keyframes scan {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+        
+        .link-label {
+            font-size: 12px;
+            color: #ff0066;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .link-text {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 16px;
+            color: #00ff99;
+            word-break: break-all;
+            background: transparent;
+            border: none;
+            width: 100%;
+            outline: none;
+            cursor: text;
+            text-shadow: 0 0 10px rgba(0,255,153,0.5);
+        }
+        
+        /* 3D BUTTON */
+        .copy-btn {
+            background: linear-gradient(135deg, #ff0066, #ff6600);
+            border: none;
+            color: white;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            margin-top: 15px;
+            box-shadow: 0 10px 20px rgba(255,0,102,0.3);
+            transform-style: preserve-3d;
+            transform: perspective(500px) translateZ(0);
+        }
+        
+        .copy-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .copy-btn:hover {
+            transform: perspective(500px) translateZ(30px);
+            box-shadow: 0 20px 40px rgba(255,0,102,0.5);
+        }
+        
+        .copy-btn:hover::before {
+            left: 100%;
+        }
+        
+        .copy-btn:active {
+            transform: perspective(500px) translateZ(10px);
+        }
+        
+        /* STATISTICS SECTION - GLASS CARD */
+        .stats-section {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px;
+            margin-top: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff0066, #00ccff, #ff0066, transparent);
+        }
+        
+        .stats-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        
+        .stats-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0066;
+            letter-spacing: 3px;
+        }
+        
+        .live-badge {
+            background: #ff0066;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px #ff0066;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,0,102,0.2);
+            border-radius: 20px;
+            padding: 25px 20px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff0066;
+            box-shadow: 0 10px 30px rgba(255,0,102,0.3);
+        }
+        
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+            color: #ff0066;
+        }
+        
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff0066, #ffcc00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 5px;
+            text-shadow: 0 0 30px rgba(255,0,102,0.5);
+        }
+        
+        .stat-label {
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        /* DATA PANEL - FLOATING */
+        .data-panel-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff0066, #ff6600);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(255,0,102,0.5);
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.2);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .data-panel-toggle:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 20px 40px rgba(255,0,102,0.8);
+        }
+        
+        .data-panel {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            width: 380px;
+            max-height: 500px;
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,0,102,0.3);
+            border-radius: 25px;
+            padding: 25px;
+            z-index: 99;
+            transform: translateX(450px);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+        
+        .data-panel.show {
+            transform: translateX(0);
+        }
+        
+        .data-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #ff0066, #ff6600);
+        }
+        
+        .data-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,0,102,0.3);
+        }
+        
+        .data-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff0066;
+            letter-spacing: 2px;
+        }
+        
+        .data-close {
+            cursor: pointer;
+            font-size: 28px;
+            color: rgba(255,255,255,0.5);
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .data-close:hover {
+            color: #ff0066;
+            background: rgba(255,0,102,0.1);
+            transform: rotate(90deg);
+        }
+        
+        .data-list {
+            overflow-y: auto;
+            max-height: 350px;
+            padding-right: 10px;
+        }
+        
+        .data-item {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .data-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #ff0066;
+        }
+        
+        .data-item:hover {
+            border-color: #ff0066;
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(255,0,102,0.2);
+        }
+        
+        .platform-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .badge-tiktok {
+            background: #000;
+            color: #fe2c55;
+            border: 1px solid #fe2c55;
+        }
+        
+        .badge-instagram {
+            background: linear-gradient(45deg, #f09433, #d62976);
+            color: white;
+        }
+        
+        .badge-facebook {
+            background: #1877f2;
+            color: white;
+        }
+        
+        .data-username, .data-password {
+            font-size: 13px;
+            margin: 8px 0;
+            color: rgba(255,255,255,0.9);
+            word-break: break-all;
+        }
+        
+        .data-timestamp {
+            font-size: 10px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 10px;
+        }
+        
+        .empty-data {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255,255,255,0.3);
+            font-style: italic;
+        }
+        
+        /* RESET BUTTON */
+        .reset-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,0,102,0.2);
+            border: 1px solid #ff0066;
+            border-radius: 50%;
+            color: #ff0066;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .reset-btn:hover {
+            background: #ff0066;
+            color: white;
+            transform: rotate(180deg);
+            box-shadow: 0 0 30px #ff0066;
+        }
+        
+        /* TOOLTIP */
+        .tooltip {
+            position: fixed;
+            background: rgba(0,0,0,0.9);
+            color: #00ff99;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            border: 1px solid #ff0066;
+            box-shadow: 0 0 20px #ff0066;
+            z-index: 1000;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 40px;
+                letter-spacing: 5px;
+            }
+            
+            .platform-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .data-panel {
+                width: 320px;
+                right: 15px;
+                bottom: 100px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+                letter-spacing: 3px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .main-title {
+                font-size: 30px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .icon-3d {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 3D BACKGROUND -->
+    <div class="background-3d">
+        <div class="grid-overlay"></div>
+        <div class="floating-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+    </div>
+    
+    <!-- PARTICLE CANVAS -->
+    <canvas id="particle-canvas"></canvas>
+    
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <div class="glitch-container">
+                <h1 class="main-title">⛧ PHISHING PRO ⸸</h1>
+            </div>
+            <div class="subtitle">MULTI PLATFORM HACKING PANEL</div>
+            <div class="creator-tag">
+                CREATED BY <span>ANDRIMODSS</span> • QUANTUM V8.0
+            </div>
+        </div>
+        
+        <!-- PLATFORM GRID -->
+        <div class="platform-grid">
+            <!-- TIKTOK CARD -->
+            <div class="platform-card">
+                <div class="card-header">
+                    <div class="icon-3d tiktok-icon">🎵</div>
+                    <div>
+                        <div class="card-title">TIKTOK</div>
+                        <div class="card-subtitle">Video Sharing Platform</div>
+                    </div>
+                </div>
+                
+                <div class="link-container">
+                    <div class="link-label">🔗 PHISHING LINK</div>
+                    <input type="text" class="link-text" id="tiktokLink" value="https://zloophish.net/tiktok" readonly>
+                </div>
+                
+                <button class="copy-btn" onclick="copyLink('tiktokLink', 'TikTok')">
+                    <span>📋 COPY TIKTOK LINK</span>
+                </button>
+            </div>
+            
+            <!-- INSTAGRAM CARD -->
+            <div class="platform-card">
+                <div class="card-header">
+                    <div class="icon-3d instagram-icon">📷</div>
+                    <div>
+                        <div class="card-title">INSTAGRAM</div>
+                        <div class="card-subtitle">Social Media Platform</div>
+                    </div>
+                </div>
+                
+                <div class="link-container">
+                    <div class="link-label">🔗 PHISHING LINK</div>
+                    <input type="text" class="link-text" id="instagramLink" value="https://zloophish.net/instagram" readonly>
+                </div>
+                
+                <button class="copy-btn" onclick="copyLink('instagramLink', 'Instagram')">
+                    <span>📋 COPY INSTAGRAM LINK</span>
+                </button>
+            </div>
+            
+            <!-- FACEBOOK CARD -->
+            <div class="platform-card">
+                <div class="card-header">
+                    <div class="icon-3d facebook-icon">📘</div>
+                    <div>
+                        <div class="card-title">FACEBOOK</div>
+                        <div class="card-subtitle">Social Network</div>
+                    </div>
+                </div>
+                
+                <div class="link-container">
+                    <div class="link-label">🔗 PHISHING LINK</div>
+                    <input type="text" class="link-text" id="facebookLink" value="https://zloophish.net/facebook" readonly>
+                </div>
+                
+                <button class="copy-btn" onclick="copyLink('facebookLink', 'Facebook')">
+                    <span>📋 COPY FACEBOOK LINK</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- STATISTICS SECTION -->
+        <div class="stats-section">
+            <div class="stats-header">
+                <div class="stats-title">⚡ LIVE STATISTICS ⚡</div>
+                <div class="live-badge">LIVE • REAL TIME</div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="totalCount">0</div>
+                    <div class="stat-label">TOTAL VICTIMS</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">🎵</div>
+                    <div class="stat-value" id="tiktokCount">0</div>
+                    <div class="stat-label">TIKTOK</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📷</div>
+                    <div class="stat-value" id="instagramCount">0</div>
+                    <div class="stat-label">INSTAGRAM</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📘</div>
+                    <div class="stat-value" id="facebookCount">0</div>
+                    <div class="stat-label">FACEBOOK</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DATA PANEL TOGGLE -->
+    <button class="data-panel-toggle" onclick="toggleDataPanel()">📁</button>
+    
+    <!-- DATA PANEL -->
+    <div class="data-panel" id="dataPanel">
+        <div class="data-header">
+            <span class="data-title">📋 CAPTURED DATA</span>
+            <span class="data-close" onclick="toggleDataPanel()">×</span>
+        </div>
+        <div class="data-list" id="dataList">
+            <div class="empty-data">
+                <span style="font-size: 40px; display: block; margin-bottom: 10px;">📭</span>
+                No data captured yet<br>
+                <span style="font-size: 12px;">Waiting for victims...</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- RESET BUTTON -->
+    <button class="reset-btn" onclick="resetData()" title="Reset All Data">↺</button>
+    
+    <!-- TOOLTIP -->
+    <div class="tooltip" id="tooltip" style="opacity: 0;">Copied!</div>
+    
+    <script>
+        // PARTICLE EFFECT
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        let particles = [];
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                this.color = `rgba(255, 0, 102, ${Math.random() * 0.3})`;
+            }
+            
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function initParticles() {
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let particle of particles) {
+                particle.update();
+                particle.draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        
+        initParticles();
+        animateParticles();
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        // DATA STORAGE
+        let capturedData = JSON.parse(localStorage.getItem('phishing_data_cyber')) || [];
+        
+        // INITIAL DATA SAMPLE (untuk demo)
+        if (capturedData.length === 0) {
+            capturedData = [
+                {
+                    platform: 'TikTok',
+                    username: 'budi_santoso',
+                    password: 'rahasia123',
+                    timestamp: new Date().toLocaleString(),
+                    ip: '192.168.1.105'
+                },
+                {
+                    platform: 'Instagram',
+                    username: 'siti_azizah',
+                    password: 'sayang123',
+                    timestamp: new Date(Date.now() - 3600000).toLocaleString(),
+                    ip: '192.168.1.110'
+                }
+            ];
+            localStorage.setItem('phishing_data_cyber', JSON.stringify(capturedData));
+        }
+        
+        // UPDATE STATISTICS
+        function updateStats() {
+            let total = capturedData.length;
+            let tiktok = capturedData.filter(d => d.platform === 'TikTok').length;
+            let instagram = capturedData.filter(d => d.platform === 'Instagram').length;
+            let facebook = capturedData.filter(d => d.platform === 'Facebook').length;
+            
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('tiktokCount').textContent = tiktok;
+            document.getElementById('instagramCount').textContent = instagram;
+            document.getElementById('facebookCount').textContent = facebook;
+            
+            updateDataList();
+        }
+        
+        // UPDATE DATA LIST
+        function updateDataList() {
+            let dataList = document.getElementById('dataList');
+            
+            if (capturedData.length === 0) {
+                dataList.innerHTML = `
+                    <div class="empty-data">
+                        <span style="font-size: 40px; display: block; margin-bottom: 10px;">📭</span>
+                        No data captured yet<br>
+                        <span style="font-size: 12px;">Waiting for victims...</span>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            capturedData.slice().reverse().forEach((data, index) => {
+                let badgeClass = '';
+                if (data.platform === 'TikTok') badgeClass = 'badge-tiktok';
+                else if (data.platform === 'Instagram') badgeClass = 'badge-instagram';
+                else if (data.platform === 'Facebook') badgeClass = 'badge-facebook';
+                
+                html += `
+                    <div class="data-item">
+                        <span class="platform-badge ${badgeClass}">${data.platform}</span>
+                        <div class="data-username"><strong>👤</strong> ${data.username}</div>
+                        <div class="data-password"><strong>🔑</strong> ${data.password}</div>
+                        <div class="data-timestamp">📅 ${data.timestamp} • 🌐 ${data.ip || 'Unknown'}</div>
+                    </div>
+                `;
+            });
+            dataList.innerHTML = html;
+        }
+        
+        // COPY LINK FUNCTION
+        function copyLink(elementId, platform) {
+            let linkInput = document.getElementById(elementId);
+            linkInput.select();
+            linkInput.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            
+            // SHOW TOOLTIP
+            let tooltip = document.getElementById('tooltip');
+            tooltip.style.opacity = '1';
+            tooltip.textContent = `✅ ${platform} phishing link copied!`;
+            
+            setTimeout(() => {
+                tooltip.style.opacity = '0';
+            }, 2000);
+            
+            // ANIMATE BUTTON
+            event.target.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                event.target.style.transform = 'scale(1)';
+            }, 200);
+        }
+        
+        // TOGGLE DATA PANEL
+        function toggleDataPanel() {
+            document.getElementById('dataPanel').classList.toggle('show');
+        }
+        
+        // RESET DATA
+        function resetData() {
+            if (confirm('⚠️ YAKIN RESET SEMUA DATA? DATA AKAN HILANG PERMANEN!')) {
+                capturedData = [];
+                localStorage.removeItem('phishing_data_cyber');
+                updateStats();
+                
+                let tooltip = document.getElementById('tooltip');
+                tooltip.style.opacity = '1';
+                tooltip.textContent = '✅ All data has been reset!';
+                
+                setTimeout(() => {
+                    tooltip.style.opacity = '0';
+                }, 2000);
+            }
+        }
+        
+        // TOOLTIP FOLLOW MOUSE
+        document.addEventListener('mousemove', function(e) {
+            let tooltip = document.getElementById('tooltip');
+            tooltip.style.left = (e.pageX + 20) + 'px';
+            tooltip.style.top = (e.pageY - 40) + 'px';
+        });
+        
+        // INITIAL UPDATE
+        updateStats();
+        
+        // AUTO REFRESH STATS
+        setInterval(() => {
+            let stored = JSON.parse(localStorage.getItem('phishing_data_cyber')) || [];
+            if (JSON.stringify(stored) !== JSON.stringify(capturedData)) {
+                capturedData = stored;
+                updateStats();
+            }
+        }, 3000);
+        
+        // CONSOLE MESSAGE
+        console.log('%c🔥 ZLOO PHISHING PANEL - CYBERPUNK EDITION 🔥', 'color: #ff0066; font-size: 16px; font-weight: bold;');
+        console.log('%cCreated by AndriModss - Quantum V8.0', 'color: #00ff99; font-size: 14px;');
+    </script>
+</body>
+</html>
